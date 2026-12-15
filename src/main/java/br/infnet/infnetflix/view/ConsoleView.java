@@ -179,7 +179,8 @@ public final class ConsoleView {
                 "Plano atual: GRATUITO. Premium simulado: sem anúncios e sem limite de duração por"
                         + " sessão.");
         if (confirmar("Ativar Premium de demonstração, sem cobrança? (s/n): ")) {
-            api.ativarPremium();
+            System.out.println("Confirme a senha do titular da conta.");
+            api.ativarPremium(senha());
             System.out.println("Premium de demonstração ativado.");
         }
     }

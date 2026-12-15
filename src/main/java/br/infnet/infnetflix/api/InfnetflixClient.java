@@ -84,7 +84,7 @@ public final class InfnetflixClient {
         }
     }
     public boolean premium() { return obter("/plano", PlanoAtual.class).premium(); }
-    public void ativarPremium() { requisitar("PUT", "/plano/premium", null, null); }
+    public void ativarPremium(String senha) { requisitar("PUT", "/plano/premium", new ConfirmacaoSenha(senha), null); }
 
     public List<ConteudoDetalhes> buscar(String titulo, String tipo, String genero, String classificacao,
             String ordem) {

@@ -24,6 +24,7 @@ public final class ApiDados {
     public record NovoPerfil(String nome, String dataNascimento) {}
     public record Nome(String nome) {}
     public record PlanoAtual(boolean premium) {}
+    public record ConfirmacaoSenha(String senha) {}
 
     public record ConteudoDetalhes(int id, String titulo, String tipo, String genero, String classificacao,
             String sinopse, Integer duracao, List<EpisodioDetalhes> episodios) {}

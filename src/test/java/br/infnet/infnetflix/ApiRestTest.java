@@ -21,6 +21,28 @@ class ApiRestTest {
     private final ObjectMapper json = new ObjectMapper();
 
     @Test
+    void ativacaoPremiumExigeSenhaDoTitularMesmoComSessaoAtiva() throws Exception {
+        try (Database db = new Database("jdbc:sqlite::memory:"); ServidorRest api = new ServidorRest(db, 0)) {
+            api.iniciar();
+            int porta = api.porta();
+            InfnetflixClient cliente = new InfnetflixClient(porta);
+            cliente.cadastrar("Ana", "ana@example.com", "senha123", LocalDate.of(1990, 1, 1));
+            assertTrue(cliente.entrar("ana@example.com", "senha123"));
+            cliente.criarPerfil("Espectador", LocalDate.of(2000, 1, 1));
+            cliente.selecionarPerfil(cliente.perfis().get(1).id());
+
+            assertEquals(401, enviar(porta, "PUT", "/plano/premium", null, "{\"senha\":\"senha123\"}").statusCode());
+            assertThrows(IllegalStateException.class, () -> cliente.ativarPremium("incorreta"));
+            assertFalse(cliente.premium());
+            cliente.ativarPremium("senha123");
+            assertTrue(cliente.premium());
+            cliente.trocarPerfil();
+            cliente.selecionarPerfil(cliente.perfis().get(0).id());
+            assertTrue(cliente.premium());
+        }
+    }
+
+    @Test
     void autorizaSomentePerfisDaContaDoTokenERevogaNoLogout() throws Exception {
         try (Database db = new Database("jdbc:sqlite::memory:"); ServidorRest api = new ServidorRest(db, 0)) {
             api.iniciar();

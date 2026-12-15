@@ -93,7 +93,7 @@ public final class ServidorRest implements AutoCloseable {
             }),
             new Rota("GET", "/plano", (http, caminho, sessao) -> ok(new PlanoAtual(sessao.premium()))),
             new Rota("PUT", "/plano/premium", (http, caminho, sessao) -> {
-                sessao.ativarPremium();
+                sessao.ativarPremium(ler(http, ConfirmacaoSenha.class).senha());
                 return SEM_CORPO;
             }),
             noPerfil("GET", "/catalogo", (http, caminho, sessao) -> ok(sessao.buscar(filtro(http)).stream()
@@ -153,6 +153,8 @@ public final class ServidorRest implements AutoCloseable {
                 resposta = new Resposta(e.status, new Erro(e.getMessage()));
             } catch (IllegalArgumentException e) {
                 resposta = new Resposta(400, new Erro(e.getMessage()));
+            } catch (SecurityException e) {
+                resposta = new Resposta(403, new Erro(e.getMessage()));
             } catch (IllegalStateException e) {
                 resposta = new Resposta(409, new Erro(e.getMessage()));
             } catch (JacksonException e) {

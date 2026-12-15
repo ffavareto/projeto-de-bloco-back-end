@@ -150,8 +150,11 @@ public final class InfnetflixController {
 
     public boolean premium() throws SQLException { return !contaAtual().plano().exibeAnuncios(); }
 
-    public void ativarPremium() throws SQLException {
+    public void ativarPremium(String senha) throws SQLException {
         Conta conta = contaAtual();
+        if (senha == null || !conta.validarSenha(senha)) {
+            throw new SecurityException("Senha do titular incorreta.");
+        }
         conta.assinarPremium();
         contas.salvarPlano(conta);
     }

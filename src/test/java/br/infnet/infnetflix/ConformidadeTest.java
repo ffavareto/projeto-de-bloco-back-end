@@ -126,7 +126,7 @@ class ConformidadeTest {
             c.renomearPerfil(c.perfis().get(0).id(), "Perfil renomeado");
             c.adicionarFavorito(1);
             c.editarFavorito(1, 4);
-            c.ativarPremium();
+            c.ativarPremium("senha123");
             c.registrarReproducao(1, 0, false, 2500);
             c.registrarReproducao(4, 5, false, 2300);
             Serie serie = (Serie) c.conteudo(4);

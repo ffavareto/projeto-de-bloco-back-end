@@ -55,7 +55,11 @@ class ControllerTest {
             assertEquals("Origens", c.historico().get(0).episodio());
             assertEquals(0, c.prepararReproducao(3, 2).progresso());
             assertTrue(c.recomendacoes().stream().noneMatch(item -> item.id() == 3));
-            c.ativarPremium();
+            assertThrows(SecurityException.class, () -> c.ativarPremium("incorreta"));
+            assertThrows(SecurityException.class, () -> c.ativarPremium(null));
+            assertFalse(c.premium());
+            c.ativarPremium("senha123");
+            assertTrue(c.premium());
             assertEquals(1800, c.registrarReproducao(3, 1, true, 1800));
         }
     }
