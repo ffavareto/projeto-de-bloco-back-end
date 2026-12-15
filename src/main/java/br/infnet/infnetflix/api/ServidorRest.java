@@ -96,6 +96,10 @@ public final class ServidorRest implements AutoCloseable {
                 sessao.ativarPremium(ler(http, ConfirmacaoSenha.class).senha());
                 return SEM_CORPO;
             }),
+            new Rota("PUT", "/plano/gratuito", (http, caminho, sessao) -> {
+                sessao.ativarGratuito(ler(http, ConfirmacaoSenha.class).senha());
+                return SEM_CORPO;
+            }),
             noPerfil("GET", "/catalogo", (http, caminho, sessao) -> ok(sessao.buscar(filtro(http)).stream()
                     .map(ServidorRest::detalhes).toList())),
             noPerfil("GET", TITULO, (http, caminho, sessao) ->

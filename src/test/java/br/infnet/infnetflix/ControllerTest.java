@@ -61,6 +61,14 @@ class ControllerTest {
             c.ativarPremium("senha123");
             assertTrue(c.premium());
             assertEquals(1800, c.registrarReproducao(3, 1, true, 1800));
+            assertThrows(SecurityException.class, () -> c.ativarGratuito("incorreta"));
+            assertTrue(c.premium());
+            c.ativarGratuito("senha123");
+            assertFalse(c.premium());
+            assertThrows(IllegalArgumentException.class, () -> c.registrarReproducao(3, 1, true, 1201));
+            c.sair();
+            assertTrue(c.entrar("ana@example.com", "senha123"));
+            assertFalse(c.premium());
         }
     }
 

@@ -21,4 +21,5 @@ public final class Plano {
     public int limiteSegundos() { return exibeAnuncios() ? 1200 : Integer.MAX_VALUE; }
 
     public void ativarPremium() { tipo = TipoPlano.PREMIUM; }
+    public void ativarGratuito() { tipo = TipoPlano.GRATUITO; }
 }

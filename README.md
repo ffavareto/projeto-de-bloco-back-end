@@ -58,7 +58,7 @@ O cadastro e o login recebem JSON. As datas de nascimento na API usam `aaaa-MM-d
 | `GET /perfis` e `POST /perfis` | Listar perfis ou criar um perfil com `nome` e `dataNascimento` |
 | `GET /perfis/{perfil}`, `PATCH /perfis/{perfil}` e `DELETE /perfis/{perfil}` | Consultar, renomear com `nome` ou excluir um perfil |
 | `GET /perfis/disponibilidade` e `GET /perfis/{perfil}/exclusao` | Validar a criação ou a exclusão antes de solicitar os dados no console |
-| `GET /plano` e `PUT /plano/premium` | Consultar o plano ou ativar o Premium simulado |
+| `GET /plano`, `PUT /plano/premium` e `PUT /plano/gratuito` | Consultar ou alterar o plano simulado |
 | `GET /perfis/{perfil}/catalogo` | Buscar por `titulo`, `tipo`, `genero` e `classificacao`. O parâmetro `ordem` aceita `TITULO` ou `GENERO`. |
 | `GET /perfis/{perfil}/catalogo/{titulo}` | Consultar os detalhes do título |
 | `GET` e `POST /perfis/{perfil}/catalogo/{titulo}/itens/{episodio}/reproducao` | Consultar os limites e o progresso ou registrar um avanço com `reiniciar` e `segundos`. Use episódio `0` para filmes. |
@@ -73,7 +73,7 @@ O cadastro e o login recebem JSON. As datas de nascimento na API usam `aaaa-MM-d
 - Catálogo demonstrativo de filmes e séries, busca por título, tipo, gênero e classificação, ordenação por título ou gênero e detalhes com temporadas e episódios. A busca aceita variações de maiúsculas, minúsculas e acentos (`última`, `ÚLTIMA` e `ultima` encontram o mesmo filme); a ordenação usa as regras de comparação do português. O catálogo, os detalhes e as recomendações respeitam a idade do perfil e a classificação do conteúdo.
 - Favoritos e histórico independentes por perfil. Na lista de favoritos, informe um ID para remover ou digite `editar` para substituir um título por outro. A substituição preserva a data de adição e rejeita conteúdo duplicado ou incompatível com a idade.
 - A reprodução é simulada: informe quantos segundos foram assistidos para salvar o progresso, por filme ou por episódio. Ao retornar, é possível continuar ou reiniciar. O plano gratuito exibe um anúncio fictício e limita cada sessão a 20 minutos; Premium remove essas limitações. No modelo, os avanços de uma mesma sessão são acumulados para aplicar esse limite.
-- A ativação do Premium exige a senha do titular e é apenas uma simulação, sem valor, cobrança ou gateway de pagamento. A API recebe a senha em JSON (`{"senha":"..."}`) em `PUT /plano/premium`. Recomendações priorizam gêneros do histórico com progresso positivo e excluem títulos já iniciados; sem histórico, seguem a ordem alfabética.
+- A mudança de plano exige a senha do titular e é apenas uma simulação, sem valor, cobrança ou gateway de pagamento. A API recebe a senha em JSON (`{"senha":"..."}`) em `PUT /plano/premium` e `PUT /plano/gratuito`. Recomendações priorizam gêneros do histórico com progresso positivo e excluem títulos já iniciados; sem histórico, seguem a ordem alfabética.
 
 Este é um protótipo acadêmico com reprodução e assinatura simuladas. A API usa HTTP no endereço de loopback e registra erros no terminal do servidor. O uso de hash e consultas parametrizadas não estabelece por si só conformidade com a LGPD. Os requisitos originais para plataformas web, Android e TV e infraestrutura de produção permanecem fora do escopo desta versão de console.
 

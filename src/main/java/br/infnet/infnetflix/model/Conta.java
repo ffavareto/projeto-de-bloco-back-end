@@ -83,5 +83,6 @@ public final class Conta {
     }
 
     public void assinarPremium() { plano.ativarPremium(); }
+    public void voltarAoGratuito() { plano.ativarGratuito(); }
     public boolean validarSenha(String senha) { return senha != null && Senhas.verificar(senha, senhaHash); }
 }

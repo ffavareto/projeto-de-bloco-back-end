@@ -39,6 +39,14 @@ class ApiRestTest {
             cliente.trocarPerfil();
             cliente.selecionarPerfil(cliente.perfis().get(0).id());
             assertTrue(cliente.premium());
+
+            String token = json.readTree(enviar(porta, "POST", "/sessoes", null,
+                    "{\"email\":\"ana@example.com\",\"senha\":\"senha123\"}").body()).get("token").asText();
+            assertEquals(401, enviar(porta, "PUT", "/plano/gratuito", null, "{\"senha\":\"senha123\"}").statusCode());
+            assertEquals(403, enviar(porta, "PUT", "/plano/gratuito", token, "{\"senha\":\"incorreta\"}").statusCode());
+            assertTrue(cliente.premium());
+            assertEquals(204, enviar(porta, "PUT", "/plano/gratuito", token, "{\"senha\":\"senha123\"}").statusCode());
+            assertFalse(cliente.premium());
         }
     }
 
